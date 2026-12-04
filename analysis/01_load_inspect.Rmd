@@ -1,0 +1,36 @@
+---
+title: "Load and Inspect the Data"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse)
+library(here)
+library(janitor)
+```
+
+```{r}
+# load and preview data
+ab_raw <- read_csv(here("data", "raw", "marketing_AB.csv"))
+glimpse(ab_raw)
+```
+
+```{r}
+# Standardize to snake_case so columns are easy to reference.
+ab <- ab_raw |> clean_names()
+
+dim(ab)
+
+# Check for missing values
+colSums(is.na(ab))
+
+ab |> count(test_group)
+
+# Each user should appear once; repeats would break independence
+ab |> summarise(n_rows = n(), n_unique_users = n_distinct(user_id))
+```
+
