@@ -1,0 +1,28 @@
+---
+title: "A/B Test"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r message=FALSE, warning=FALSE}
+library(tidyverse)
+library(here)
+source(here("R", "load_data.R"))
+```
+
+```{r load data}
+ab <- load_ab_data()
+```
+
+```{r ab test}
+conv <- ab |>
+  group_by(test_group) |>
+  summarise(users = n(), conversions = sum(converted)) |>
+  arrange(desc(test_group))   # "ad" first, so the difference is ad minus psa
+
+prop.test(x = conv$conversions, n = conv$users, correct = FALSE)
+```
+
