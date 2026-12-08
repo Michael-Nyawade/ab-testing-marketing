@@ -26,3 +26,23 @@ conv <- ab |>
 prop.test(x = conv$conversions, n = conv$users, correct = FALSE)
 ```
 
+```{r}
+rates <- conv$conversions / conv$users   # ad first, psa second
+rate_ad  <- rates[1]
+rate_psa <- rates[2]
+
+abs_diff <- rate_ad - rate_psa
+abs_diff * 100                           # percentage points
+
+relative_lift <- abs_diff/rate_psa               # difference divided by the baseline (PSA) rate
+relative_lift * 100                      # as a percentage
+
+extra_per_1000 <- abs_diff * 1000             # extra conversions per 1,000 users
+extra_per_1000
+```
+
+```{r}
+ab_test <- prop.test(x = conv$conversions, n = conv$users, correct = FALSE)
+ab_test$conf.int * 1000   # CI in extra conversions per 1,000 users
+```
+
