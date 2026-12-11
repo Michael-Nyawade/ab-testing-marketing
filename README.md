@@ -38,7 +38,8 @@ The primary analysis uses only `test_group` and `converted`. The original file u
 | Ad (treatment) | 564,577 | 14,423 | 2.55% |
 
 The SRM check found no sign of a problem (p = 0.9998).  
-The ad group converted at 2.55% versus 1.79% for the PSA group, a difference of 0.77 percentage points (about a 43% relative lift). In practical terms, that's roughly 7.7 extra conversions for every 1,000 users reached. The 95% confidence interval for the difference is 0.60 to 0.94 percentage points (p < 0.001), so the interval excludes zero and 'no effect' is not plausible.
+The ad group converted at 2.55% versus 1.79% for the PSA group, a difference of 0.77 percentage points (about a 43% relative lift). In practical terms, that's roughly 7.7 extra conversions for every 1,000 users reached. The 95% confidence interval for the difference is 0.60 to 0.94 percentage points (p < 0.001), so the interval excludes zero and 'no effect' is not plausible.  
+
 **Full code and output:** [analysis/03_ab_test.md](analysis/03_ab_test.md)
 
 ## Recommendation  
@@ -48,9 +49,9 @@ Based on these results, I would recommend rolling out the ad. It raised conversi
 ## Limitations
 
 - **Unverified assignment.** The data is from Kaggle, so we can't verify how users were assigned or what the intended split was. We assumed 96/4, and the SRM test shows the data is consistent with that, not that it was the plan.
-- **Suspiciously exact split.** The split between ad and psa match 96/4 almost perfectly, which suggests the proportions were fixed as opposed to independent per-user randomization. This can't be detected by SRM test, which implies the data may not be raw experiment logs.
+- **Suspiciously exact split.** The split between ad and psa matches 96/4 almost perfectly, which suggests the proportions were fixed as opposed to independent per-user randomization. This can't be detected by SRM test, which implies the data may not be raw experiment logs.
 - **PSA control, not "no ad."** The PSA could itself raise or lower conversion, so the ad's effect compared with showing nothing may differ from the lift measured here.
-- **No revenue or cost data.** It is had to tell whether adopting the ads will translate into more revenue since all we can infer from the data is the conversion rate and not the revenue/profit from this conversion.
+- **No revenue or cost data.** It is hard to tell whether adopting the ads will translate into more revenue since all we can infer from the data is the conversion rate and not the revenue/profit from this conversion.
 - **No test plan.** We don't know the test duration or planned sample size, so we can't check for peeking (stopping early on a good-looking result) or novelty effects (a lift that fades).
 - **Non-randomized columns.** `total_ads`, `most_ads_day`, and `most_ads_hour` weren't randomly assigned, so any pattern in them is exploratory and can't be read as causal.
 - **Small control group.** At 4% of users, it makes the confidence interval wider than a 50/50 split would. Here it is still precise enough (about ±0.17 pp).
