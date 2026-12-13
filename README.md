@@ -40,7 +40,9 @@ The primary analysis uses only `test_group` and `converted`. The original file u
 The SRM check found no sign of a problem (p = 0.9998).  
 The ad group converted at 2.55% versus 1.79% for the PSA group, a difference of 0.77 percentage points (about a 43% relative lift). In practical terms, that's roughly 7.7 extra conversions for every 1,000 users reached. The 95% confidence interval for the difference is 0.60 to 0.94 percentage points (p < 0.001), so the interval excludes zero and 'no effect' is not plausible.  
 
-**Full code and output:** [analysis/03_ab_test.md](analysis/03_ab_test.md)
+**Full code and output:** [analysis/03_ab_test.md](analysis/03_ab_test.md)  
+
+![Conversion rate by group](reports/figures/conversion_rates.png)  
 
 ## Recommendation  
 
