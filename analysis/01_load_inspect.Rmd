@@ -1,5 +1,5 @@
 ---
-title: "Load and Inspect the Data"
+title: "01 – Load and inspect the data"
 output: github_document
 ---
 
@@ -7,30 +7,65 @@ output: github_document
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r message=FALSE, warning=FALSE}
+## Purpose
+
+Before testing anything, we need to know the data is trustworthy. This notebook
+loads the raw file and checks its structure, types, missing values, group sizes
+and duplicate users. It comes first because test results are only as reliable as
+the data behind them.
+
+```{r libraries, message=FALSE, warning=FALSE}
 library(tidyverse)
 library(here)
 library(janitor)
 ```
 
-```{r}
-# load and preview data
-ab_raw <- read_csv(here("data", "raw", "marketing_AB.csv"))
-glimpse(ab_raw)
+## Load the data
+
+We read the raw Kaggle file and convert the column names to snake_case so they
+are easy to reference. (Later notebooks use the reusable `load_ab_data()`
+function in `R/`, which does this and also drops the row-number column.)
+
+```{r load-data}
+ab_raw <- read_csv(here("data", "raw", "marketing_AB.csv"), show_col_types = FALSE)
+ab <- ab_raw |> clean_names()
+glimpse(ab)
 ```
 
-```{r}
-# Standardize to snake_case so columns are easy to reference.
-ab <- ab_raw |> clean_names()
+## Checks
 
+**Structure and types.** There are 588,101 rows and 7 columns. `converted` is
+logical (TRUE/FALSE), which is what we want: its mean is the conversion rate.
+
+```{r shape}
 dim(ab)
+```
 
-# Check for missing values
+**Missing values.** None of the columns have missing values, so no imputation or
+row removal is needed.
+
+```{r missing}
 colSums(is.na(ab))
+```
 
+**Group sizes.** The groups are very unequal: 564,577 users saw the ad and
+23,524 saw the PSA. We test whether this matches the intended split in
+notebook 02.
+
+```{r group-sizes}
 ab |> count(test_group)
+```
 
-# Each user should appear once; repeats would break independence
+**Duplicate users.** The statistical test assumes each user is an independent
+observation, so each user should appear once. The number of rows equals the
+number of unique user IDs, so there are no duplicates.
+
+```{r duplicates}
 ab |> summarise(n_rows = n(), n_unique_users = n_distinct(user_id))
 ```
 
+## Takeaway
+
+The data is clean: correct types, no missing values, no duplicate users. It is
+ready for the sample ratio mismatch check. One thing to carry forward is the
+96/4 imbalance between groups.
