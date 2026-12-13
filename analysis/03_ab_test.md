@@ -122,7 +122,7 @@ ggplot(plot_data, aes(x = test_group, y = rate)) +
   )
 ```
 
-![](03_ab_test_files/figure-gfm/conversion%20rate%20plot-1.png)<!-- -->
+![](03_ab_test_files/figure-gfm/conversion-rate-plot-1.png)<!-- -->
 
 ``` r
 ggsave(here("reports", "figures", "conversion_rates.png"),

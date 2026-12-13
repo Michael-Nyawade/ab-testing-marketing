@@ -76,7 +76,7 @@ Each bar is a group's conversion rate, and the error bars are 95% confidence
 intervals for each rate. The PSA interval is wider because that group is much
 smaller, and the two intervals do not overlap.
 
-```{r conversion rate plot}
+```{r conversion-rate-plot}
 plot_data <- conv |>
   mutate(
     rate  = conversions / users,
